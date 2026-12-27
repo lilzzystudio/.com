@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050C1A">
+  <meta name="color-scheme" content="dark">
+  <title>Lilzzy Studio — Video Editing & Creative Production</title>
+  <meta name="description" content="Retention-focused video editing for YouTube creators, launches, and brands. Short-form Reels, long-form cuts, colour grading, and sound design.">
+  <meta property="og:title" content="Lilzzy Studio — Video Editing & Creative Production">
+  <meta property="og:description" content="Clean cuts, strong pacing, and reliable turnaround for creators and brands. View the reel and send a brief.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lileshwar12.github.io/lilizzh.studio/">
+  <meta property="og:image" content="https://lileshwar12.github.io/lilizzh.studio/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 42 706 810'%3E%3Cpolygon points='72,250 190,315 190,645 280,600 280,733 72,852' fill='%231D5FD3'/%3E%3Cpolygon points='75,183 285,62 285,296' fill='%232F5BD6'/%3E%3Cpath d='M400,235 L778,445 L284,731 L284,235 Z M400,365 L542,446 L400,526 Z' fill='%2319E8BC' fill-rule='evenodd'/%3E%3Cpolygon points='72,852 280,733 290,727 576,728 540,655 640,594 766,852' fill='%232468CC'/%3E%3Cpolygon points='279,45 400,235 400,600 279,733' fill='%2317E0C2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050C1A;
+      --bg2: #081428;
+      --surface: #0B1B36;
+      --surface2: #10264A;
+      --well: #0D0E12; /* Neutral dark surround preserves perceived video color accuracy */
+      --line: rgba(120, 170, 255, .16);
+      --line2: rgba(120, 170, 255, .30);
+      --well-line: rgba(255, 255, 255, .11);
+      --fg: #EAF2FF;
+      --dim: #A6BADA;
+      --faint: #7E96BA;
+      --teal: #19E8BC;
+      --teal-hi: #42F3CE;
+      --blue: #1B6BE0;
+      --ink: #04101F;
+      --err: #FF8A95;
+      --display: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      --body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --gut: max(20px, env(safe-area-inset-left, 0px));
+      --gutr: max(20px, env(safe-area-inset-right, 0px));
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; background: var(--bg); }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 85% -80px, rgba(27, 107, 224, .18), transparent 65%),
+        radial-gradient(760px 440px at 10% 10%, rgba(25, 232, 188, .08), transparent 65%),
+        var(--bg);
+      color: var(--fg);
+      font-family: var(--body);
+      font-size: 16.5px;
+      line-height: 1.62;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; letter-spacing: -.022em; text-wrap: balance; }
+    p { margin: 0; }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: min(1200px, 100%); margin-inline: auto; padding-left: var(--gut); padding-right: var(--gutr); }
+    .accent { color: var(--teal); }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--teal); border-radius: 2px; }
+
+    /* Buttons (solid #19E8BC fill with #04101F text exceeds 12:1 contrast) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      min-height: 46px;
+      white-space: nowrap;
+      transition: transform .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+    .btn:disabled { opacity: .65; cursor: not-allowed; transform: none !important; }
+    .btn-primary { background: var(--teal); color: var(--ink); }
+    .btn-primary:hover { background: var(--teal-hi); transform: translateY(-1px); }
+    .btn-ghost { border-color: var(--line2); background: rgba(255, 255, 255, .03); color: var(--fg); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .36); }
+    .btn-sm { padding: 9px 16px; min-height: 40px; font-size: 14px; }
+
+    /* Header + Optional Promo Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(5, 12, 26, .84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--teal);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+    .offer-bar {
+      background: #0D253E;
+      border-bottom: 1px solid rgba(25, 232, 188, .28);
+      font-size: 13.5px;
+    }
+    .offer-bar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      padding-block: 8px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .offer-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .offer-link { color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .offer-close {
+      background: none;
+      border: 0;
+      color: var(--dim);
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .offer-close:hover { color: var(--fg); }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 700; letter-spacing: .02em; }
+    .brand svg { width: 28px; height: 32px; flex: none; }
+    .brand small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .32em; color: var(--teal); margin-top: 2px; }
+    .links { display: flex; align-items: center; gap: 26px; font-size: 14.5px; color: var(--dim); }
+    .links a:hover { color: var(--fg); }
+    .links .ext-hint { font-family: var(--mono); font-size: 11px; color: var(--teal); margin-left: 3px; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line2);
+      background: rgba(255, 255, 255, .04);
+      color: var(--fg);
+      cursor: pointer;
+      place-items: center;
+      padding: 0;
+    }
+    .burger span { display: grid; gap: 5px; width: 18px; }
+    .burger i { display: block; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s, opacity .2s; }
+    .menu-open .burger i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-open .burger i:nth-child(2) { opacity: 0; }
+    .menu-open .burger i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Hero */
+    .hero { padding-block: clamp(46px, 7vw, 88px) clamp(52px, 6vw, 80px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: clamp(28px, 5vw, 56px); align-items: center; }
+    .hero-copy { display: grid; gap: 22px; justify-items: start; }
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 7px 13px;
+      border: 1px solid var(--line2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03);
+    }
+    .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+    .hero h1 { font-size: clamp(2.25rem, 5.2vw, 3.85rem); font-weight: 700; }
+    .hero .sub { color: var(--dim); font-size: clamp(1rem, 1.35vw, 1.12rem); max-width: 50ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .proof-strip { display: flex; flex-wrap: wrap; gap: 14px 24px; padding-top: 8px; border-top: 1px solid var(--line); width: 100%; font-size: 13.5px; color: var(--dim); }
+    .proof-strip strong { color: var(--fg); font-weight: 600; }
+
+    /* Framed Video Facade (Neutral Well) */
+    .reel-card {
+      background: var(--well);
+      border: 1px solid var(--well-line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px -24px rgba(0, 0, 0, .72);
+      position: relative;
+    }
+    .reel-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: radial-gradient(circle at 75% 22%, rgba(25, 232, 188, .12), transparent 52%), #111318;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .reel-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .reel-watermark { width: 112px; height: 128px; opacity: .22; pointer-events: none; }
+    .reel-trigger {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      background: linear-gradient(to top, rgba(4, 6, 10, .74), rgba(4, 6, 10, .14) 55%, transparent);
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      transition: background-color .2s ease;
+    }
+    .reel-trigger:hover .play-btn { transform: scale(1.06); background: var(--teal-hi); }
+    .play-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+      transition: transform .18s ease, background-color .18s ease;
+    }
+    .play-btn svg { width: 24px; height: 24px; margin-left: 3px; fill: currentColor; }
+    .reel-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      background: rgba(13, 14, 18, .82);
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .reel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-top: 1px solid var(--well-line);
+      font-size: 13.5px;
+      color: #C7D0DE;
+    }
+    .reel-meta span { font-family: var(--mono); font-size: 11.5px; color: #8F9AAD; }
+
+    .reel-card.no-video { background: transparent; border: 0; box-shadow: none; }
+    .reel-card.no-video .reel-frame { background: none; }
+    .reel-card.no-video .reel-watermark { width: 62%; height: 80%; opacity: 1; }
+
+    /* Sections */
+    .sec { padding-block: clamp(58px, 8vw, 110px); }
+    .sec-head { display: grid; gap: 14px; max-width: 720px; margin-bottom: clamp(28px, 4vw, 44px); }
+    .sec-head h2 { font-size: clamp(1.85rem, 4vw, 2.9rem); font-weight: 700; }
+    .sec-head p { color: var(--dim); max-width: 60ch; }
+
+    /* Selected Work Grid (no sideways scroll trap) */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .fbtn {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 14px;
+      padding: 9px 16px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      background: transparent;
+      color: var(--dim);
+      cursor: pointer;
+      transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .fbtn:hover { color: var(--fg); border-color: rgba(255, 255, 255, .4); }
+    .fbtn[aria-pressed="true"] { background: var(--teal); color: var(--ink); border-color: var(--teal); font-weight: 600; }
+
+    .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .proj {
+      background: var(--well);
+      border: 1px solid var(--well-line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .proj:hover { transform: translateY(-3px); border-color: rgba(25, 232, 188, .45); }
+    .proj-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #14171F;
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: var(--fg);
+      display: grid;
+      place-items: center;
+    }
+    .proj-media.vertical { aspect-ratio: 16 / 9; }
+    .proj-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .proj-media.vertical img { object-fit: contain; background: #0B0C10; }
+    .proj-scrim {
+      position: relative;
+      z-index: 2;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(13, 14, 18, .8);
+      border: 1px solid rgba(255, 255, 255, .28);
+      display: grid;
+      place-items: center;
+      transition: transform .18s ease, background-color .18s ease, color .18s ease;
+    }
+    .proj:hover .proj-scrim { transform: scale(1.08); background: var(--teal); color: var(--ink); border-color: var(--teal); }
+    .proj-scrim svg { width: 18px; height: 18px; margin-left: 2px; fill: currentColor; }
+    .proj-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(13, 14, 18, .86);
+      border: 1px solid rgba(255, 255, 255, .18);
+      color: #E7ECF5;
+    }
+    .proj-badge.client { color: var(--teal); border-color: rgba(25, 232, 188, .48); }
+    .proj-fmt {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(13, 14, 18, .86);
+      color: #B4BECB;
+    }
+    .proj-body { padding: 18px; display: grid; gap: 10px; background: var(--surface); flex: 1; align-content: start; border-top: 1px solid var(--line); }
+    .proj-body h3 { font-size: 1.12rem; font-weight: 600; }
+    .proj-notes { display: grid; gap: 6px; font-size: 13.8px; color: var(--dim); margin: 0; padding: 0; list-style: none; }
+    .proj-notes strong { color: var(--fg); font-weight: 600; }
+    .work-foot { margin-top: 18px; font-size: 13.5px; color: var(--faint); }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .step {
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .step small { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--teal); }
+    .step h3 { font-size: 1.12rem; }
+    .step p { font-size: 14.5px; color: var(--dim); }
+
+    /* Secondary Add-on Strip (Marketing & Web Split) */
+    .addon-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; }
+    .addon {
+      padding: 26px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(155deg, rgba(16, 38, 74, .75), rgba(8, 20, 40, .9));
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .addon h3 { font-size: 1.28rem; }
+    .addon p { color: var(--dim); font-size: 15px; }
+    .addon ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14.5px; color: #C9D8F0; }
+    .addon li::before { content: "→ "; color: var(--teal); font-family: var(--mono); }
+
+    /* Contact Form & Info */
+    .contact {
+      border-radius: 24px;
+      border: 1px solid var(--line2);
+      background: linear-gradient(150deg, rgba(16, 38, 74, .88), rgba(6, 16, 34, .96));
+      padding: clamp(24px, 4.5vw, 52px);
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 5vw, 56px);
+    }
+    .contact h2 { font-size: clamp(1.85rem, 3.8vw, 2.75rem); margin-top: 12px; }
+    .contact .lede { color: var(--dim); margin-top: 12px; max-width: 44ch; }
+    .info { display: grid; gap: 11px; margin-top: 24px; }
+    .row-i {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .03);
+      min-width: 0;
+    }
+    .row-i div { min-width: 0; flex: 1; }
+    .row-i small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
+    .row-i b { font-weight: 500; font-size: .97rem; overflow-wrap: anywhere; }
+    .action-chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--teal);
+      border: 1px solid var(--line2);
+      background: transparent;
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-height: 36px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .action-chip:hover { background: rgba(25, 232, 188, .12); }
+
+    .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .soc {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line2);
+      background: rgba(255, 255, 255, .03);
+      color: var(--fg);
+      cursor: pointer;
+      padding: 0;
+      transition: transform .16s ease, background-color .16s ease, color .16s ease, border-color .16s ease;
+    }
+    .soc svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .soc:hover { transform: translateY(-2px); background: var(--teal); color: var(--ink); border-color: var(--teal); }
+    .soc.pending { opacity: .62; }
+
+    form { display: grid; gap: 14px; align-content: start; position: relative; }
+    .form-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+    input, select, textarea {
+      font: inherit;
+      font-family: var(--body);
+      font-size: 15.5px;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--fg);
+      background: rgba(5, 12, 26, .8);
+      border: 1px solid var(--line2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      width: 100%;
+    }
+    textarea { min-height: 116px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(25, 232, 188, .18); }
+    select option { background: var(--surface); color: var(--fg); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-note { font-size: 13px; color: var(--faint); }
+    .status-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      display: grid;
+      gap: 10px;
+      border: 1px solid rgba(25, 232, 188, .45);
+      background: rgba(25, 232, 188, .08);
+    }
+    .status-box.error { border-color: rgba(255, 138, 149, .55); background: rgba(255, 138, 149, .1); }
+    .status-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding-block: 36px 46px; margin-top: 24px; }
+    .foot-row { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: center; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14.5px; color: var(--dim); }
+    .foot-links a:hover { color: var(--teal); }
+    .copy { width: 100%; color: var(--faint); font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+    /* Video Lightbox Modal */
+    dialog.player-modal {
+      width: min(920px, calc(100vw - 24px));
+      padding: 0;
+      border: 1px solid var(--well-line);
+      border-radius: 18px;
+      background: var(--well);
+      color: var(--fg);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, .82);
+      overflow: hidden;
+    }
+    dialog.player-modal::backdrop { background: rgba(2, 5, 12, .82); backdrop-filter: blur(6px); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--well-line); }
+    .modal-head h3 { font-size: 1.05rem; }
+    .modal-close {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--well-line);
+      color: var(--fg);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, .14); }
+    .modal-media { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; display: grid; place-items: center; }
+    .modal-media iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .modal-empty { padding: 28px; text-align: center; max-width: 44ch; display: grid; gap: 10px; color: var(--dim); }
+    .modal-empty code { font-family: var(--mono); color: var(--teal); font-size: 13px; }
+    .modal-notes { padding: 16px 18px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; color: #C7D0DE; border-top: 1px solid var(--well-line); }
+    .modal-notes strong { color: #fff; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      background: var(--surface2);
+      border: 1px solid var(--teal);
+      color: var(--fg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Reveal animation (GPU-only) */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .addon-grid, .contact { grid-template-columns: minmax(0, 1fr); }
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .links, .nav-actions .btn { display: none; }
+      .burger { display: grid; }
+      .menu-open .links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(5, 12, 26, .97);
+        border-bottom: 1px solid var(--line);
+        padding: 16px var(--gutr) 24px var(--gut);
+        gap: 6px;
+        font-size: 18px;
+      }
+      .menu-open .links a { padding: 10px 0; width: 100%; }
+    }
+    @media (max-width: 620px) {
+      .work-grid, .steps, .form-2col { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="80" y1="180" x2="290" y2="290"><stop offset="0" stop-color="#2F5BD6"/><stop offset="1" stop-color="#2339B8"/></linearGradient>
+    <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="72" y1="250" x2="280" y2="850"><stop offset="0" stop-color="#1F86DA"/><stop offset=".55" stop-color="#1D5FD3"/><stop offset="1" stop-color="#1B38CC"/></linearGradient>
+    <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="340" y1="45" x2="340" y2="725"><stop offset="0" stop-color="#17E0C2"/><stop offset=".55" stop-color="#14B8D0"/><stop offset="1" stop-color="#1A82E6"/></linearGradient>
+    <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="780" y1="440" x2="290" y2="720"><stop offset="0" stop-color="#19E8BC"/><stop offset=".5" stop-color="#16B4D4"/><stop offset="1" stop-color="#1B7BE2"/></linearGradient>
+    <linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="75" y1="850" x2="765" y2="620"><stop offset="0" stop-color="#2A3CB4"/><stop offset=".45" stop-color="#2468CC"/><stop offset="1" stop-color="#1FC0CC"/></linearGradient>
+    <g id="mk">
+      <polygon points="72,250 190,315 190,645 280,600 280,733 72,852" fill="url(#g2)"/>
+      <polygon points="75,183 285,62 285,296" fill="url(#g1)"/>
+      <path d="M400,235 L778,445 L284,731 L284,235 Z M400,365 L542,446 L400,526 Z" fill="url(#g4)" fill-rule="evenodd"/>
+      <polygon points="72,852 72,851 280,733 290,727 576,728 540,655 640,594 766,852" fill="url(#g5)"/>
+      <polygon points="279,45 400,235 400,527 400,600 279,733" fill="url(#g3)"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="offer-bar" id="offerBar" hidden>
+    <div class="wrap">
+      <span class="offer-pill" id="offerBadge"></span>
+      <span id="offerText"></span>
+      <a class="offer-link" id="offerCta" href="#contact"></a>
+      <button class="offer-close" id="offerClose" type="button" aria-label="Dismiss offer">&times;</button>
+    </div>
+  </div>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Lilzzy Studio, back to top">
+      <svg viewBox="72 42 706 810" aria-hidden="true"><use href="#mk"/></svg>
+      <span>LILZZY<small>STUDIO</small></span>
+    </a>
+    <nav class="links" id="navLinks" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="./marketing.html">Marketing</a>
+      <a href="./web.html">Web Dev <span class="ext-hint">↗</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#contact">Request an edit</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="live"><i></i>Booking new video projects</span>
+        <h1>Edits built to <span class="accent">hold attention</span>, not fill a timeline.</h1>
+        <p class="sub">Lilzzy Studio cuts YouTube videos, launch films, and high-impact short-form reels with tight pacing, clean sound, and balanced colour—so viewers keep watching and take action.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Book a project</a>
+          <a class="btn btn-ghost" href="#work">See selected work</a>
+        </div>
+        <div class="proof-strip">
+          <span><strong>16:9 &amp; 9:16</strong> formats</span>
+          <span><strong>-14 LUFS</strong> web audio target</span>
+          <span><strong>Clear scope</strong> agreed upfront</span>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-frame" id="reelFrame">
+          <svg class="reel-watermark" viewBox="72 42 706 810" aria-hidden="true"><use href="#mk"/></svg>
+          <button class="reel-trigger" id="reelBtn" type="button" aria-label="Play showreel">
+            <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="reel-label" id="reelLabel">Watch Showreel</span>
+          </button>
+        </div>
+        <div class="reel-meta">
+          <strong id="reelTitle">Lilzzy Studio Showreel</strong>
+          <span id="reelDur">45–60 sec · YouTube stream</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Selected Work</span>
+        <h2>Real timelines, clear <span class="accent">editing decisions</span>.</h2>
+        <p id="workIntro">Tap any video to play it.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects">
+        <button class="fbtn" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="fbtn" type="button" data-f="longform" aria-pressed="false">Long-form (16:9)</button>
+        <button class="fbtn" type="button" data-f="shortform" aria-pressed="false">Short-form (9:16)</button>
+        <button class="fbtn" type="button" data-f="commercial" aria-pressed="false">Brand / Launch</button>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+      <div class="addon" id="workEmpty" hidden>
+        <h3>Samples available on request</h3>
+        <p>Tell us the kind of video you need and we will share relevant edits.</p>
+        <a class="btn btn-primary" href="#contact" style="justify-self:start">Ask for samples</a>
+      </div>
+      <p class="work-foot">Note: Unreleased client edits remain private. Spec edits are explicitly tagged so you always know what is client work versus concept work.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Production Workflow</span>
+        <h2>No guessing. <span class="accent">Four predictable stages.</span></h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <small>01 · Brief</small>
+          <h3>Scope &amp; assets</h3>
+          <p>Share raw footage links, reference pacing, target audience, and deadline. Fixed price and revision count are locked before cutting starts.</p>
+        </article>
+        <article class="step reveal">
+          <small>02 · Rough Cut</small>
+          <h3>Story &amp; hook first</h3>
+          <p>We tighten the first 5–10 seconds, strip dead air, and lock narrative rhythm before spending time on polish.</p>
+        </article>
+        <article class="step reveal">
+          <small>03 · Finish</small>
+          <h3>Sound, colour &amp; graphics</h3>
+          <p>Dialogue cleanup, balanced SFX/music stems, clean colour correction, and purposeful motion captions or callouts.</p>
+        </article>
+        <article class="step reveal">
+          <small>04 · Delivery</small>
+          <h3>Spec-ready exports</h3>
+          <p>Masters delivered in your requested aspect ratios with loudness normalized for YouTube, Instagram Reels, or paid ads.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="more">
+    <div class="wrap addon-grid">
+      <article class="addon reveal">
+        <span class="eyebrow">Also available</span>
+        <h3>Digital marketing &amp; ads</h3>
+        <p>Instagram and YouTube management, plus Meta and Google ad setup.</p>
+        <a class="btn btn-ghost" href="./marketing.html" style="justify-self:start">See marketing services →</a>
+      </article>
+      <article class="addon reveal">
+        <span class="eyebrow">Separate page</span>
+        <h3>Need a website?</h3>
+        <p>Website demos and builds have their own page.</p>
+        <a class="btn btn-ghost" href="./web.html" style="justify-self:start">Visit web development →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <span class="eyebrow">Start a Project</span>
+          <h2>Tell us about your <span class="accent">project.</span></h2>
+          <p class="lede" id="formLede">Fill in the form to prepare your message, then send it by WhatsApp or email.</p>
+          <div class="info" id="contactInfo"></div>
+          <div class="socials" id="socialsMain"></div>
+        </div>
+
+        <form id="leadForm" novalidate>
+          <!-- Web3Forms config values populated by JS from CONFIG -->
+          <input type="hidden" name="access_key" id="wfKey" value="">
+          <input type="hidden" name="subject" value="New Video Editing Brief — Lilzzy Studio">
+          <input type="hidden" name="from_name" value="Lilzzy Studio Portfolio">
+          <!-- Honeypot field (secondary tripwire alongside dashboard hCaptcha) -->
+          <div class="hp" aria-hidden="true">
+            <label for="botcheck">Leave blank</label>
+            <input id="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-2col">
+            <label for="fn">Name *
+              <input id="fn" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Your name">
+            </label>
+            <label for="fe">Email *
+              <input id="fe" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@company.com">
+            </label>
+          </div>
+          <div class="form-2col">
+            <label for="fs">Project Type
+              <select id="fs" name="service">
+                <option>YouTube / Long-form editing</option>
+                <option>Reels / Shorts batch</option>
+                <option>Brand / Product launch video</option>
+                <option>Video + Marketing add-on</option>
+              </select>
+            </label>
+            <label for="fb">Budget Range
+              <select id="fb" name="budget">
+                <option>Not sure yet — suggest options</option>
+                <option>Under ₹10,000 / $120</option>
+                <option>₹10,000 – ₹30,000 / $120 – $360</option>
+                <option>₹30,000+ / $360+ monthly retainer</option>
+              </select>
+            </label>
+          </div>
+          <label for="fu">Channel or reference link (optional)
+            <input id="fu" name="reference_link" type="url" maxlength="250" placeholder="https://youtube.com/@... or Drive link">
+          </label>
+          <label for="fm">Project details *
+            <textarea id="fm" name="message" required maxlength="2000" placeholder="Video length, quantity, style reference, and target deadline."></textarea>
+          </label>
+
+          <!-- Enable hCaptcha inside Web3Forms dashboard, then uncomment the widget + client script below:
+          <div class="h-captcha" data-captcha="true"></div> -->
+
+          <button class="btn btn-primary lead-submit" id="submitBtn" type="submit">Prepare my message</button>
+          <div id="formStatus" aria-live="polite"></div>
+          <p class="form-note" id="formNote">Fill in the form, then send your message by WhatsApp or email. Please do not include passwords or OTPs.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <a href="#top" class="brand">
+      <svg viewBox="72 42 706 810" aria-hidden="true"><use href="#mk"/></svg>
+      <span>LILZZY<small>STUDIO</small></span>
+    </a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="./marketing.html">Marketing</a>
+      <a href="./web.html">Web Dev</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="copy">© <span id="yr">2026</span> Lilzzy Studio. Video editing, creative production &amp; optional growth support.</p>
+  </div>
+</footer>
+
+<dialog class="player-modal" id="playerModal" aria-labelledby="modalTitle">
+  <div class="modal-head">
+    <h3 id="modalTitle">Project</h3>
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close video player">&times;</button>
+  </div>
+  <div class="modal-media" id="modalMedia"></div>
+  <div class="modal-notes" id="modalNotes"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Uncomment this Web3Forms helper script after enabling hCaptcha in your dashboard:
+<script src="https://web3forms.com/client/script.js" async defer></script> -->
+<script>
+/* ===================== EDIT CONFIG HERE ===================== */
+const CONFIG = {
+  phoneDisplay: '+91 70200 82894',
+  phoneIntl: '917020082894',
+  email: 'Lilzzy.studio@gmail.com',
+
+  // Paste your free key from https://web3forms.com/ (public email-alias key, NOT a secret password)
+  web3formsKey: 'YOUR_WEB3FORMS_ACCESS_KEY',
+
+  // Set active: true ONLY during a real promo/event. When false, the top bar stays completely hidden.
+  offer: {
+    active: false,
+    badge: 'Limited Slot',
+    text: 'First-time client trial edit open for this month (2 slots).',
+    ctaLabel: 'Claim slot',
+    ctaHref: '#contact'
+  },
+
+  // Paste your 11-character YouTube video ID for your main showreel (e.g. 'dQw4w9WgXcQ')
+  showreel: {
+    title: 'Lilzzy Studio — 2026 Editing Showreel',
+    duration: '45–60 sec · YouTube stream',
+    youtubeId: '',
+    poster: '' // Optional custom thumbnail path (e.g. './assets/reel-poster.webp')
+  },
+
+  // Keep Facebook empty ('') until your page URL is ready — clicking shows a notice instead of redirecting to facebook.com
+  socials: [
+    { id: 'instagram', label: 'Instagram',   url: 'https://www.instagram.com/lilizzh.studio/' },
+    { id: 'x',         label: 'X (Twitter)', url: 'https://x.com/lilizzh_studio' },
+    { id: 'linkedin',  label: 'LinkedIn',    url: 'https://www.linkedin.com/in/lilizzh-studio-b8713a445/' },
+    { id: 'youtube',   label: 'YouTube',     url: 'https://www.youtube.com/@LilizZh.Studio' },
+    { id: 'facebook',  label: 'Facebook',    url: '' }
+  ],
+
+  // Replace empty youtubeId strings with real 11-char YouTube IDs (public or unlisted).
+  // badge: 'Client Work' | 'Spec Edit'   cat: 'longform' | 'shortform' | 'commercial'
+  projects: [
+    {
+      cat: 'longform',
+      fmt: '16:9',
+      badge: 'Spec Edit',
+      title: 'YouTube Retention Re-Cut',
+      youtubeId: '',
+      poster: '',
+      brief: 'Tighten a slow intro and maintain viewer pacing past 0:30.',
+      edit: 'Cold-open hook cut, pattern interrupts, B-roll layering, dialogue cleanup.',
+      turnaround: '48 hours'
+    },
+    {
+      cat: 'shortform',
+      fmt: '9:16',
+      badge: 'Spec Edit',
+      title: 'High-Impact Creator Reel',
+      youtubeId: '',
+      poster: '',
+      brief: 'Convert raw talking-head footage into a scroll-stopping vertical cut.',
+      edit: 'Fast rhythm edits, custom kinetic captions, sound risers, subtle grade.',
+      turnaround: '24 hours'
+    },
+    {
+      cat: 'commercial',
+      fmt: '16:9',
+      badge: 'Spec Edit',
+      title: 'Brand / Product Showcase Edit',
+      youtubeId: '',
+      poster: '',
+      brief: 'Present product features cleanly for social and landing-page viewing.',
+      edit: 'Beat-synced transitions, colour balance, SFX mix normalized for web.',
+      turnaround: '48–72 hours'
+    }
+  ]
+};
+/* ============================================================ */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ESC_MAP[ch]);
+const isValidYtId = id => /^[a-zA-Z0-9_-]{11}$/.test(String(id || ''));
+const safeHref = url => /^(https?:\/\/|mailto:|#|\.\/)/i.test(String(url || '').trim()) ? String(url).trim() : '#';
+const ytThumb = p => p.poster ? safeHref(p.poster) : (isValidYtId(p.youtubeId) ? `https://i.ytimg.com/vi/${p.youtubeId}/hqdefault.jpg` : '');
+
+document.documentElement.classList.add('js');
+$('#yr').textContent = new Date().getFullYear();
+
+const toastEl = $('#toast');
+let toastTimer;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+/* Optional offer bar (hidden cleanly when inactive) */
+if (CONFIG.offer.active) {
+  $('#offerBadge').textContent = CONFIG.offer.badge;
+  $('#offerText').textContent = CONFIG.offer.text;
+  const cta = $('#offerCta');
+  cta.textContent = CONFIG.offer.ctaLabel;
+  cta.href = safeHref(CONFIG.offer.ctaHref);
+  $('#offerBar').hidden = false;
+  $('#offerClose').addEventListener('click', () => { $('#offerBar').hidden = true; });
+}
+
+/* Mobile menu */
+const burger = $('#burger');
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+}
+burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$$('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* Passive scroll progress (no idle rAF loop) */
+const prog = $('#progress');
+let scrollQueued = false;
+addEventListener('scroll', () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+    scrollQueued = false;
+  });
+}, { passive: true });
+
+/* Showreel facade */
+const reelThumb = ytThumb(CONFIG.showreel);
+if (!isValidYtId(CONFIG.showreel.youtubeId)) {
+  $('.reel-card').classList.add('no-video');
+  $('#reelBtn').hidden = true;
+  $('.reel-meta').hidden = true;
+}
+$('#reelTitle').textContent = CONFIG.showreel.title;
+$('#reelDur').textContent = CONFIG.showreel.duration;
+if (reelThumb) {
+  const img = document.createElement('img');
+  img.src = reelThumb;
+  img.alt = CONFIG.showreel.title;
+  img.loading = 'eager';
+  img.decoding = 'async';
+  $('#reelFrame').prepend(img);
+}
+$('#reelBtn').addEventListener('click', () => openPlayer({
+  title: CONFIG.showreel.title,
+  youtubeId: CONFIG.showreel.youtubeId,
+  brief: 'Overview of editing rhythm, colour, and sound.',
+  edit: 'Compiled highlights across long-form and short-form cuts.',
+  turnaround: '24–72h typical'
+}));
+
+/* Projects grid + O(1) lookup map for modal */
+const liveProjects = CONFIG.projects.filter(p => isValidYtId(p.youtubeId));
+const projMap = new Map();
+liveProjects.forEach((p, idx) => projMap.set(String(idx), p));
+
+$('#workGrid').innerHTML = liveProjects.map((p, idx) => {
+  const thumb = ytThumb(p);
+  const badgeCls = p.badge === 'Client Work' ? 'proj-badge client' : 'proj-badge';
+  return `
+    <article class="proj reveal" data-cat="${esc(p.cat)}">
+      <button class="proj-media ${p.fmt === '9:16' ? 'vertical' : ''}" type="button" data-idx="${idx}" aria-label="Play ${esc(p.title)}">
+        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.title)}" loading="lazy" decoding="async">` : `<svg class="reel-watermark" viewBox="72 42 706 810" aria-hidden="true"><use href="#mk"/></svg>`}
+        <span class="${badgeCls}">${esc(p.badge)}</span>
+        <span class="proj-fmt">${esc(p.fmt)}</span>
+        <span class="proj-scrim" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+      <div class="proj-body">
+        <h3>${esc(p.title)}</h3>
+        <ul class="proj-notes">
+          <li><strong>Goal:</strong> ${esc(p.brief)}</li>
+          <li><strong>Cut:</strong> ${esc(p.edit)}</li>
+          <li><strong>Turnaround:</strong> ${esc(p.turnaround)}</li>
+        </ul>
+      </div>
+    </article>`;
+}).join('');
+
+$$('#filters .fbtn').forEach(b => {
+  b.hidden = b.dataset.f !== 'all' && !liveProjects.some(p => p.cat === b.dataset.f);
+});
+if (!liveProjects.length) {
+  $('#filters').hidden = true;
+  $('#workGrid').hidden = true;
+  $('#workEmpty').hidden = false;
+  $('#workIntro').hidden = true;
+}
+
+$('#workGrid').addEventListener('click', e => {
+  const trigger = e.target.closest('[data-idx]');
+  if (!trigger) return;
+  const proj = projMap.get(trigger.dataset.idx);
+  if (proj) openPlayer(proj);
+});
+
+$('#filters').addEventListener('click', e => {
+  const btn = e.target.closest('.fbtn');
+  if (!btn) return;
+  const cat = btn.dataset.f;
+  $$('.fbtn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  $$('#workGrid .proj').forEach(card => {
+    card.hidden = !(cat === 'all' || card.dataset.cat === cat);
+  });
+});
+
+/* Reveal observer */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0 });
+  $$('.reveal').forEach(el => io.observe(el));
+} else {
+  $$('.reveal').forEach(el => el.classList.add('in'));
+}
+
+/* Modal YouTube-nocookie player (mount on click, destroy on close) */
+const modal = $('#playerModal');
+const modalMedia = $('#modalMedia');
+const modalTitle = $('#modalTitle');
+const modalNotes = $('#modalNotes');
+
+function openPlayer(item) {
+  modalTitle.textContent = item.title;
+  modalMedia.innerHTML = '';
+  if (isValidYtId(item.youtubeId)) {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${item.youtubeId}?autoplay=1&rel=0`;
+    iframe.title = item.title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    modalMedia.appendChild(iframe);
+  } else {
+    modalMedia.innerHTML = `<div class="modal-empty"><strong>Video not linked yet</strong><p>Paste an 11-character YouTube video ID (public or unlisted) into <code>CONFIG</code> inside <code>index.html</code> to play this edit here with zero page-load lag.</p></div>`;
+  }
+  modalNotes.innerHTML = `<span><strong>Goal:</strong> ${esc(item.brief)}</span><span><strong>Edit:</strong> ${esc(item.edit)}</span><span><strong>Turnaround:</strong> ${esc(item.turnaround)}</span>`;
+  modal.showModal();
+}
+function teardownPlayer() { modalMedia.innerHTML = ''; }
+$('#modalClose').addEventListener('click', () => modal.close());
+modal.addEventListener('close', teardownPlayer);
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+/* Contact rows & Social icons */
+const waLink = text => `https://wa.me/${CONFIG.phoneIntl}?text=${encodeURIComponent(text)}`;
+$('#contactInfo').innerHTML = `
+  <div class="row-i">
+    <div><small>WhatsApp / Phone</small><b>${esc(CONFIG.phoneDisplay)}</b></div>
+    <a class="action-chip" href="${esc(waLink('Hi Lilzzy Studio, I want to discuss a video edit.'))}" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <div class="row-i">
+    <div><small>Email</small><b>${esc(CONFIG.email)}</b></div>
+    <button class="action-chip" type="button" id="copyEmailBtn">Copy</button>
+  </div>`;
+
+$('#copyEmailBtn').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(CONFIG.email);
+    showToast('Email copied');
+  } catch {
+    showToast(CONFIG.email);
+  }
+});
+
+const ICON = {
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
+  x: '<path d="M4 4l16 16M20 4L4 20"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13c0-1.5 1-2 2.2-2S16 12 16 13.5V17"/>',
+  youtube: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>',
+  facebook: '<path d="M14 8h2.5V4.5H14C11.8 4.5 10.5 6 10.5 8v2H8v3.5h2.5V20H14v-6.5h2.5L17 10h-3z"/>'
+};
+
+$('#socialsMain').innerHTML = CONFIG.socials.map(s => {
+  if (s.url) {
+    return `<a class="soc" href="${esc(safeHref(s.url))}" target="_blank" rel="noopener" aria-label="${esc(s.label)}" title="${esc(s.label)}"><svg viewBox="0 0 24 24">${ICON[s.id] || ''}</svg></a>`;
+  }
+  return `<button class="soc pending" type="button" data-pending="${esc(s.label)}" aria-label="${esc(s.label)} link coming soon" title="${esc(s.label)} (link coming soon)"><svg viewBox="0 0 24 24">${ICON[s.id] || ''}</svg></button>`;
+}).join('');
+
+$('#socialsMain').addEventListener('click', e => {
+  const b = e.target.closest('[data-pending]');
+  if (b) showToast(`${b.dataset.pending} page link coming soon.`);
+});
+
+/* On-site form submission via Web3Forms (silent Gmail delivery + fallback) */
+const form = $('#leadForm');
+const submitBtn = $('#submitBtn');
+const statusEl = $('#formStatus');
+$('#wfKey').value = CONFIG.web3formsKey;
+
+/* Only promise on-site delivery once a real key is in place */
+if (CONFIG.web3formsKey && !CONFIG.web3formsKey.startsWith('YOUR_')) {
+  $('#formNote').textContent = 'Your details are sent to our inbox without opening another app. Please do not include passwords or OTPs.';
+  $('#formLede').textContent = 'Fill in the form and your details come straight to our inbox. Prefer to contact us directly? Use the options below.';
+  $('.lead-submit').textContent = 'Send inquiry';
+} else {
+  $('.lead-submit').textContent = 'Prepare my message';
+}
+
+function renderStatus(kind, title, detail, draftText) {
+  const isErr = kind === 'error';
+  const encodedWa = waLink(draftText);
+  const mailHref = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Video Editing Inquiry')}&body=${encodeURIComponent(draftText)}`;
+  statusEl.innerHTML = `
+    <div class="status-box ${isErr ? 'error' : ''}">
+      <strong>${esc(title)}</strong>
+      <span>${esc(detail)}</span>
+      <div class="status-actions">
+        <a class="action-chip" href="${esc(encodedWa)}" target="_blank" rel="noopener">Open WhatsApp</a>
+        <a class="action-chip" href="${esc(mailHref)}">Email app</a>
+      </div>
+    </div>`;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  statusEl.innerHTML = '';
+
+  const name = $('#fn').value.trim();
+  const email = $('#fe').value.trim();
+  const service = $('#fs').value;
+  const budget = $('#fb').value;
+  const ref = $('#fu').value.trim();
+  const message = $('#fm').value.trim();
+
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
+    renderStatus('error', 'Check required fields', 'Enter your name, a valid email address, and at least a short description of your video.', `Hi Lilzzy Studio, I'm ${name}. Project: ${service}. ${message}`);
+    return;
+  }
+  if ($('#botcheck').checked) return;
+
+  const draftText = `Hi Lilzzy Studio,\nName: ${name}\nEmail: ${email}\nService: ${service}\nBudget: ${budget}${ref ? `\nReference: ${ref}` : ''}\nDetails: ${message}`;
+
+  // Guard against shipping unconfigured placeholder key
+  if (!CONFIG.web3formsKey || CONFIG.web3formsKey.startsWith('YOUR_')) {
+    renderStatus('ok', 'Your message is ready', 'It has not been sent yet. Tap WhatsApp or Email below to send it.', draftText);
+    return;
+  }
+
+  const fd = new FormData(form);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: fd,
+      signal: controller.signal
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      const msg = res.status === 429
+        ? 'Rate limit reached right now. Your message is safe below—use WhatsApp or Email.'
+        : (data.message || 'Submission could not be delivered automatically. Send your draft below.');
+      renderStatus('error', 'Could not send automatically', msg, draftText);
+      return;
+    }
+    form.reset();
+    $('#wfKey').value = CONFIG.web3formsKey;
+    renderStatus('ok', 'Brief received', 'We got your message and will reply within 24 hours. Want to share raw footage immediately?', draftText);
+  } catch (err) {
+    const msg = err.name === 'AbortError'
+      ? 'Connection timed out on this network. Your message is saved in the buttons below.'
+      : 'Network error while submitting. Send your draft via WhatsApp or Email below.';
+    renderStatus('error', 'Delivery interrupted', msg, draftText);
+  } finally {
+    clearTimeout(timer);
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send inquiry';
+  }
+});
+</script>
+</body>
+</html>
